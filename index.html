@@ -233,7 +233,18 @@ input,select,textarea{font-size:16px;font-family:inherit;max-width:100%;box-sizi
     body, .wrap, .panel { background: #fff; box-shadow: none; border: 0; margin: 0; padding: 0; display: block; }
     .doc-scroll { max-height: none; overflow: visible; padding: 0; background: #fff; border-radius: 0; }
     .doc { box-shadow: none; padding: 0; max-width: none; }
-    @page { size: A4; margin: 17mm 18mm; }
+    @page { size: A4; margin: 12mm 17mm; }
+    /* Druck 03.12.2026: Brief auf eine Seite, keine zerschnittene Zeile, keine Überschrift der Seite auf dem Papier */
+    html:root, html:root body:not(#a):not(#b) { overflow: visible !important; height: auto !important; min-height: 0 !important; padding: 0 !important; background: #fff !important; }
+    html:root body:not(#a):not(#b) :is(.wrap, .panel, .doc-scroll, .doc) { overflow: visible !important; height: auto !important; max-height: none !important; min-height: 0 !important; contain: none !important; background: #fff !important; }
+    html:root body:not(#a):not(#b) :is(.topbar, .mxTitel) { display: none !important; }
+    .doc { font-size: 12px; line-height: 1.36; }
+    .doc .firma { font-size: 11.5px; line-height: 1.35; } .doc .fuss { line-height: 1.4; } .doc li { margin: 1px 0; }
+    .doc .absz { margin: 4px 0 6px; } .doc .adrmeta { margin-bottom: 12px; } .doc .anschrift { font-size: 12.4px; line-height: 1.4; min-height: 0; }
+    .doc p { margin: 0 0 7px; orphans: 3; widows: 3; } .doc td { padding: 5px 8px; } .doc table { margin: 6px 0 8px; font-size: 12px; } .doc .intro { margin: 4px 0 8px; }
+    .doc .gruss { margin-top: 12px; } .doc .fuss { margin-top: 14px; }
+    .doc p, .doc li, .doc tr, .doc .kopfzeile, .doc .adrmeta, .doc .fuss { break-inside: avoid; page-break-inside: avoid; }
+    .doc h1, .doc h3, .doc p.fett:has(+ ul) { break-after: avoid; page-break-after: avoid; }
   }
 
 .mxKnopf,.mxKlapp>summary{display:flex;align-items:center;justify-content:space-between;gap:12px;width:100%;box-sizing:border-box;background:#fff;border:1.5px solid #E4E4E7;border-radius:16px;padding:14px 16px;min-height:60px;text-align:left;font-family:inherit;cursor:pointer;box-shadow:0 1px 2px rgba(0,0,0,.04);color:#1C1C1E;margin:0 0 10px;-webkit-tap-highlight-color:transparent}
